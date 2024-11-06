@@ -27,8 +27,24 @@ Gazebo uses Ogre2 as its rendering engine, however running this in the default p
 1. Run with ogre (instead of ogre2)
 2. Disable video hardware acceleration in VM.
 
-Option number 1 severely limits the visual fidelity, while option number 2 reduces rendering speed to single digit fps.
+Option number 1 severely limits the visual fidelity, while option number 2 reduces rendering speed to single digit fps. Neither of these are good. It should be possible to split server and GUI services making use of the `GZ_PARTITION` environment variable, and allowing the GUI to execute on the VM host (ie Mac), however I have been unable to get this to work correctly.
 
 ## Running Gazebo
 
-Executing a basic sim in Gazebo is relatively simple, as demonstrated by the example included after installation in the Installation/Getting Started guide above.
+Executing a basic sim in Gazebo is relatively simple, as demonstrated by the example included after installation in the Getting Started guide above.
+
+```bash
+gz sim shapes.sdf
+```
+
+This loads a basic simulation with 6 objects. This can then be run and the ellipsoid will fall over after about 5 seconds of sim time. 
+
+To get a better understanding of the simulator, select the sphere, and in the model properties Expand the 'Pose' settings. Change the pose so that Pose Y is 0.6, and Z is 2.5. When the model is run, it will hit the cube, followed by the ellipsoid, before rolling off. Changing Pose Y to 0.5 or 0.502, will demonstrate various different behaviours, as the sphere makes contact with the cube at different relative positions.
+
+### Running other worlds
+
+I don't fully understand the [Gazebo architecture](https://gazebosim.org/docs/all/architecture/), however functionally it consists of worlds, that have models, which are themselves made up of other models and plugins. All of these are loaded from the various path parameters and default locations for Gazebo. 
+
+Getting the 
+
+#### PATH Parameters
