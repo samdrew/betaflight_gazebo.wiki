@@ -7,14 +7,14 @@ Getting this set up took more work than expected, and so I want to document the 
 This will include
 
 - Gazebo
- + versions and support
- + Gazebo PATH and loading
- + Gazebo worlds, models and plugins
+  + versions and support
+  + Gazebo PATH and loading
+  + Gazebo worlds, models and plugins
 - Betaflight
- + Building Betaflight SITL
- + Configuring Betaflight
+  + Building Betaflight SITL
+  + Configuring Betaflight
 - Control interface
 - betaflight_gazebo
- + ArduPilot vs Betaflight
- + Execution
- + FPV
+  + ArduPilot vs Betaflight
+  + Execution
+  + FPV
