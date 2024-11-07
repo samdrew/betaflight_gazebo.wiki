@@ -18,7 +18,7 @@ The documentation for installing Gazebo is available on their website [gazebosim
 
 ### Execution on ARM Ubuntu
 
-I am running Ubuntu 24.04 on Parallels. There is no reason this wouldn't work on other platforms.
+I am running Ubuntu 24.04 on Parallels, with Rosetta disabled. There is no reason this wouldn't work on other platforms.
 
 #### Graphics issues
 
@@ -27,7 +27,7 @@ Gazebo uses Ogre2 as its rendering engine, however running this in the default p
 1. Run with ogre (instead of ogre2)
 2. Disable video hardware acceleration in VM.
 
-Option number 1 severely limits the visual fidelity, while option number 2 reduces rendering speed to single digit fps. Neither of these are good. It should be possible to split server and GUI services making use of the `GZ_PARTITION` environment variable, and allowing the GUI to execute on the VM host (ie Mac), however I have been unable to get this to work correctly.
+Option number 1 severely limits the visual fidelity, while option number 2 reduces rendering speed to single digit fps. Neither of these are good. It should be possible to split server and GUI services making use of the `GZ_PARTITION` environment variable, and allowing the GUI to execute on the VM host (ie Mac), however I have been unable to get this to work correctly from Ubuntu (server) -> Mac (GUI), however it works fine for Ubuntu -> Ubuntu.
 
 ## Running Gazebo
 
@@ -44,7 +44,5 @@ To get a better understanding of the simulator, select the sphere, and in the mo
 ### Running other worlds
 
 I don't fully understand the [Gazebo architecture](https://gazebosim.org/docs/all/architecture/), however functionally it consists of worlds, that have models, which are themselves made up of other models and plugins. All of these are loaded from the various path parameters and default locations for Gazebo. 
-
-Getting the 
 
 #### PATH Parameters
