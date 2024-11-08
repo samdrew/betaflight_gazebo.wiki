@@ -33,7 +33,7 @@ Load the Betaflight configurator either as an app or by going to [app.betaflight
 
 <img width="1399" alt="Betaflight Configurator Options" src="https://github.com/user-attachments/assets/d263e0a2-9992-4ae6-8540-1a38f4192c6b">
 
-At this point, if you connect successfully, you will be presented with a warning. Close this, as we will fix it shortly.
+The connection string should be `tcp://<ip_address>:5761`, then click Connect. At this point, if you connect successfully, you will be presented with a warning. Close this, as we will fix it shortly.
 
 First, let's enable UART2, to support controller input. Select Ports in the left-hand bar, and Enable UART2 under Configuration/MSP, then Save and Reboot. This will disconnect you and stop the running SITL process, but an eprom dump will occur with the new settings, so when you restart it will save the configuration.
 
