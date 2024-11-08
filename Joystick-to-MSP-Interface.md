@@ -60,3 +60,75 @@ Using a RadioMaster TX16 MKII running EdgeTX and similar devices, connecting the
 <img width="684" alt="USB Joystick" src="https://github.com/user-attachments/assets/ea4d707d-3c7b-4ee3-8352-04657e12d4cd">
 
 This should now be listed as an additional device under `/dev/inputs/` for your VM.
+
+## Betaflight SITL
+
+Ensure that Betaflight SITL is running and configured according to [this page](https://github.com/samdrew/betaflight_gazebo/wiki/Betaflight-SITL). When starting Betaflight the output should be similar to the following:
+
+```bash
+$ ./obj/main/betaflight_SITL.elf
+[SITL] The SITL will output to IP 127.0.0.1:9002 (Gazebo) and 127.0.0.1:9001 (RealFlightBridge)
+[system]Init...
+[SITL] init PwmOut UDP link to gazebo 127.0.0.1:9002...0
+[SITL] init PwmOut UDP link to RF9 127.0.0.1:9001...0
+[SITL] start UDP server @9003...0
+[SITL] start UDP server for RC input @9004...0
+[FLASH_Unlock] loaded 'eeprom.bin', size = 32768 / 32768
+[timer]Init...
+Initialized motor count 4
+bind port 5761 for UART1
+bind port 5762 for UART2
+debugInit
+unusedPinsInit
+```
+
+The important item in this list is `bind port 5762 for UART2`, meaning it is ready to accept the controller input over the network port.
+
+## Execution
+
+Now that the controller is connected, and Betaflight SITL is running, you can start the script.
+
+```bash
+node emu-dx6-msp.js
+```
+
+The output will show a long list of arrays, containing the input values for the various channels supported. Move your controller input to see the values update.
+
+```
+[
+  1500,
+  1500,
+  1000.0076295109484,
+  1500,
+  1000.0076295109484,
+  1000.0076295109484,
+  1100,
+  1100,
+  undefined: 1000.0076295109484
+]
+```
+
+If this works and has successfully connected to Betaflight, the terminal running Betaflight should show the new log messages
+
+```
+New connection on UART2, 0
+[NEW]UART2: 1,1
+```
+
+Finally check that this is being received by the SITL FC, by connecting with the configurator and going to the Receiver page. The input sliders should respond to your controller, and the Preview screen embedded should move the simulated drone accordingly.
+
+### Troubleshooting
+
+Betaflight SITL isn't heavily used by the wider community, as people working with automation more often rely upon automation-first flight control software (Ardupilot and PX4). As such the SITL module doesn't always behave as expected.
+
+#### Motors Missing
+
+Going to the motors tab on the Configurator will sometimes say "QUAD X requires 4 motors but 0 motors are found". If this is happening, restart the SITL script.
+
+#### Receiver Not Responding
+
+Sometimes, despite the connection between the msp-node script and Betaflight SITL being successful (`New connection on UART2, 0` in Betaflight console output), the Receiver input does not respond. In this case it is also worth testing using the Radio Emulator option on that page. When the Emulator is opened and enabled, the inputs sliders should respond to the movement of the red dots representing the flight sticks, as well as the aux controls.
+
+<img width="482" alt="Radio Emulator" src="https://github.com/user-attachments/assets/3faac718-4251-4170-a7cc-7b9b7ae7fa6e">
+
+If this isn't working it demonstrates that the issue is absolutely limited to Betaflight SITL configuration. Change the Receiver Mode from MSP to any of the other options, before changing it back to MSP and taking the Save and Reboot option. Hopefully this will fix the issue.
