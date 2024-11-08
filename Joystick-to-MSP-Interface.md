@@ -123,7 +123,9 @@ Betaflight SITL isn't heavily used by the wider community, as people working wit
 
 #### Motors Missing
 
-Going to the motors tab on the Configurator will sometimes say "QUAD X requires 4 motors but 0 motors are found". If this is happening, restart the SITL script.
+Going to the motors tab on the Configurator will sometimes say "Quad X model requires 4 motors resources...". If this is happening, restart the SITL script. If it persists try a Save and Restart.
+
+<img width="415" alt="Motor Error" src="https://github.com/user-attachments/assets/72df07ac-c1d4-44d5-907e-0fbf72e78ac4">
 
 #### Receiver Not Responding
 
