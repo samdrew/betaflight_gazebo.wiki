@@ -10,6 +10,8 @@ make arm_sdk_install
 make TARGET=SITL
 ```
 
+Personally I am using the tagged Betaflight version 4.5.0 and Configurator 10.10.0.
+
 # Configure
 
 To start the virtual flight controller execute 
