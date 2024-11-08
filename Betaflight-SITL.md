@@ -41,4 +41,4 @@ Next let's get the motors working. Restart the SITL process and reconnect with B
 
 # Control
 
-The final stage within Betaflight SITL is verifying input from the receiver. But for that we need a control signal, so let's proceed on the map-node page.
+The final stage within Betaflight SITL is verifying input from the receiver. But for that we need a control signal, so let's proceed on the msp-node page.
