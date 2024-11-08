@@ -27,7 +27,7 @@ Gazebo uses Ogre2 as its rendering engine, however running this in the default p
 1. Run with ogre (instead of ogre2)
 2. Disable video hardware acceleration in VM.
 
-Option number 1 severely limits the visual fidelity, while option number 2 reduces rendering speed to single digit fps. Neither of these are good. It should be possible to split server and GUI services making use of the `GZ_PARTITION` environment variable, and allowing the GUI to execute on the VM host (ie Mac), however I have been unable to get this to work correctly from Ubuntu (server) -> Mac (GUI), however it works fine for Ubuntu -> Ubuntu.
+Option number 1 severely limits the visual fidelity, while option number 2 reduces rendering speed to single digit fps. Neither of these are good. It should be possible to split server and GUI services making use of the `GZ_PARTITION` environment variable, and allowing the GUI to execute on the VM host (ie Mac), however I have been unable to get this to work correctly from Ubuntu (server) -> Mac (GUI), however it works fine for Ubuntu -> Ubuntu (conditional on models being at the same path on both systems).
 
 ## Running Gazebo
 
@@ -46,3 +46,13 @@ To get a better understanding of the simulator, select the sphere, and in the mo
 I don't fully understand the [Gazebo architecture](https://gazebosim.org/docs/all/architecture/), however functionally it consists of worlds, that have models, which are themselves made up of other models and plugins. All of these are loaded from the various path parameters and default locations for Gazebo. 
 
 #### PATH Parameters
+
+Gazebo loads resources (Models, Worlds and Plugins) based on both default locations and Path Parameters. Note the path parameters have changed name across versions. For Gazebo Garden/Harmonic/Ionic the prefix is `GZ_SIM_`
+
+Alternatively there are also default locations resources can be stored so that they will be loaded, including `~/.gz/sim/plugins` for `.so` plugins.
+
+```
+echo "export GZ_SIM_RESOURCE_PATH=${HOME}/betaflight_gazebo/models:/home/sam/betaflight_gazebo/worlds:${GZ_SIM_RESOURCE_PATH}" >> $HOME/.bashrc
+echo "export GZ_SIM_SYSTEM_PLUGIN_PATH=${HOME}/betaflight_gazebo/build:${GZ_SIM_SYSTEM_PLUGIN_PATH}" >> $HOME/.bashrc
+source ~/.bashrc
+```
