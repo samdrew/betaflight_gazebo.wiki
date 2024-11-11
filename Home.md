@@ -6,7 +6,7 @@ Getting this set up took more work than expected, and so I want to document the 
 
 This will include
 
-- Gazebo
+- [Gazebo](https://github.com/samdrew/betaflight_gazebo/wiki/Gazebo)
   + versions and support
   + Gazebo PATH and loading
   + Gazebo worlds, models and plugins
