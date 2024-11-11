@@ -14,7 +14,7 @@ This will include
   + Building Betaflight SITL
   + Configuring Betaflight
 - [Control interface](https://github.com/samdrew/betaflight_gazebo/wiki/Joystick-to-MSP-Interface)
-- betaflight_gazebo
+- [betaflight_gazebo](https://github.com/samdrew/betaflight_gazebo/wiki/betaflight_gazebo)
   + ArduPilot vs Betaflight
   + Execution
   + FPV
