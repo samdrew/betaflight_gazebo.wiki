@@ -10,7 +10,7 @@ This will include
   + versions and support
   + Gazebo PATH and loading
   + Gazebo worlds, models and plugins
-- Betaflight
+- [Betaflight](https://github.com/samdrew/betaflight_gazebo/wiki/Betaflight-SITL)
   + Building Betaflight SITL
   + Configuring Betaflight
 - Control interface
