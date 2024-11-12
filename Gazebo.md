@@ -97,6 +97,6 @@ Workaround:
 
 (Fidelity) Force Software acceleration, either at the VM level by disabling hardware acceleration, or the appropriate mesa environment variable (eg `export LIBGL_DRI3_DISABLE=1`).
 
-(Speed) Use ogre as the rendering engine, by including `--render-engine ogre`. The physical behaviour should be the same, but the rendering lacks lighting detail, and some features are unsupported.
+(Speed) Use ogre as the rendering engine, by including `--render-engine ogre` in the `gz` command to start your simulation. The physical behaviour should be the same, but the rendering lacks lighting detail, and some features are unsupported.
 
 Unfortunately to the best of my knowledge this is an either/or situation when running on a VM within MacOS.
