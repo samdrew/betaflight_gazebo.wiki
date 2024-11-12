@@ -56,3 +56,47 @@ echo "export GZ_SIM_RESOURCE_PATH=${HOME}/betaflight_gazebo/models:/home/sam/bet
 echo "export GZ_SIM_SYSTEM_PLUGIN_PATH=${HOME}/betaflight_gazebo/build:${GZ_SIM_SYSTEM_PLUGIN_PATH}" >> $HOME/.bashrc
 source ~/.bashrc
 ```
+
+# Troubleshooting
+
+Here I am documenting various errors I encountered in the hopes that others finding the same issue  will help find ways to work around them.
+
+## QT Ogre2 failed with Acceleration enabled
+
+Error:
+
+```
+[warning] [Application.cc:933] [GUI] [QT] Qt has caught an exception thrown from an event handler. Throwing
+exceptions from an event handler is not supported in Qt.
+You must not let any exception whatsoever propagate through Qt code.
+If that is not possible, in Qt 5 you must at least reimplement
+QCoreApplication::notify() and catch all exceptions there.
+
+terminate called after throwing an instance of 'Ogre::RenderingAPIException'
+  what():  OGRE EXCEPTION(3:RenderingAPIException): Fragment Program 100000001PixelShader_ps failed to compile. See compile log above for details. in GLSLShader::compile at ./RenderSystems/GL3Plus/src/GLSL/OgreGLSLShader.cpp (line 361)
+Stack trace (most recent call last) in thread 2962:
+#10   Object "[0xffffffffffffffff]", at 0xffffffffffffffff, in
+#9    Object "/lib/aarch64-linux-gnu/libc.so.6", at 0xf1fca127ba4b, in
+#8    Object "/lib/aarch64-linux-gnu/libc.so.6", at 0xf1fca121597b, in
+#7    Object "/lib/aarch64-linux-gnu/libQt5Core.so.5", at 0xf1fc984b4e4b, in
+#6    Object "/lib/aarch64-linux-gnu/libQt5Core.so.5", at 0xf1fc984907e7, in qTerminate()
+#5    Object "/lib/aarch64-linux-gnu/libstdc++.so.6", at 0xf1fc9c0a0e03, in std::terminate()
+#4    Object "/lib/aarch64-linux-gnu/libstdc++.so.6", at 0xf1fc9c0aa56f, in
+#3    Object "/lib/aarch64-linux-gnu/libstdc++.so.6", at 0xf1fc9c0ad4d7, in __gnu_cxx::__verbose_terminate_handler()
+#2    Object "/lib/aarch64-linux-gnu/libc.so.6", at 0xf1fca11b7dff, in abort
+#1    Object "/lib/aarch64-linux-gnu/libc.so.6", at 0xf1fca11ccb3b, in gsignal
+#0    Object "/lib/aarch64-linux-gnu/libc.so.6", at 0xf1fca1217628, in
+Aborted (Signal sent by tkill() 2872 1000)
+```
+
+Issue:
+
+Ogre2 does not work correctly with arm64 VMs and Hardware Accelerated OpenGL. See more details [here](https://github.com/gazebosim/gz-sim/issues/1841).
+
+Workaround:
+
+(Fidelity) Force Software acceleration, either at the VM level by disabling hardware acceleration, or the appropriate mesa environment variable (eg `export LIBGL_DRI3_DISABLE=1`).
+
+(Speed) Use ogre as the rendering engine, by including `--render-engine ogre`. The physical behaviour should be the same, but the rendering lacks lighting detail, and some features are unsupported.
+
+Unfortunately to the best of my knowledge this is an either/or situation when running on a VM within MacOS.
