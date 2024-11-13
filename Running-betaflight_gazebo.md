@@ -142,3 +142,11 @@ Stack trace (most recent call last):
 ```
 
 This does not seem to be a workable solution for MacOS (although works fine Linux to Linux).
+
+## Controller Interface
+
+The interface between the controller and the flight controller runs on MSP over TCP. This means it could come from a source other than the machine running the flight controller/simulator. It should be possible to update the script that currently reads /dev/input/jsX on Linux to use the MacOS Joystick interface, however this is not something I have tried to update.
+
+## Betaflight SITL
+
+Betaflight SITL does not explicitly support configuration of ports and interfaces. This may be possible as prior to the build process, however given this also does not build on MacOS this is the least flexible component. It does open ports on 0.0.0.0:9003 and :9004, so should be accessible on network interfaces other than `lo`.
